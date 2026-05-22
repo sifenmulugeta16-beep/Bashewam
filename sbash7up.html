@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bashewam School Management Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#081120,#102542,#09111f);
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+:root{
+--gold:#d4af37;
+}
+
+.container{
+width:95%;
+max-width:1300px;
+margin:auto;
+padding:20px;
+}
+
+.glass{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:25px;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+button{
+cursor:pointer;
+}
+
+#welcomePage{
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+height:100vh;
+}
+
+.hero{
+padding:50px 30px;
+width:100%;
+max-width:700px;
+}
+
+.logo{
+width:180px;
+height:180px;
+border-radius:50%;
+border:5px solid var(--gold);
+margin-bottom:25px;
+object-fit:cover;
+box-shadow:0 0 40px rgba(212,175,55,0.7);
+}
+
+.school-title{
+font-size:3rem;
+color:var(--gold);
+margin-bottom:10px;
+}
+
+.motto{
+font-size:1.2rem;
+margin-bottom:15px;
+color:#ddd;
+}
+
+.subtitle{
+font-size:1.1rem;
+margin-bottom:35px;
+}
+
+.btn{
+padding:12px 25px;
+border:none;
+border-radius:40px;
+background:var(--gold);
+color:black;
+font-weight:700;
+font-size:1rem;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 25px var(--gold);
+}
+
+#loginPage,
+#dashboardPage,
+#studentModal{
+display:none;
+}
+
+.section-title{
+text-align:center;
+font-size:2.3rem;
+margin-bottom:30px;
+color:var(--gold);
+}
+
+.login-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.login-card{
+padding:30px 20px;
+text-align:center;
+transition:0.3s;
+}
+
+.login-card:hover{
+transform:translateY(-10px);
+border:1px solid var(--gold);
+}
+
+.login-icon{
+font-size:4rem;
+margin-bottom:15px;
+}
+
+.input-group{
+position:relative;
+margin:12px 0;
+}
+
+.input-group input{
+width:100%;
+padding:13px;
+border-radius:10px;
+border:none;
+background:rgba(0,0,0,0.3);
+color:white;
+font-size:15px;
+}
+
+.eye-btn{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+background:none;
+border:none;
+color:white;
+font-size:18px;
+}
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.dashboard-box{
+padding:30px;
+margin-top:20px;
+}
+
+.search-box{
+padding:12px;
+border-radius:10px;
+border:none;
+width:250px;
+}
+
+.table-container{
+overflow-x:auto;
+}
+
+.table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+.table th{
+background:var(--gold);
+color:black;
+padding:14px;
+}
+
+.table td{
+padding:14px;
+border-bottom:1px solid rgba(255,255,255,0.1);
+text-align:center;
+}
+
+.table tr:hover{
+background:rgba(212,175,55,0.1);
+}
+
+.behaviorA{
+color:#2ecc71;
+font-weight:bold;
+}
+
+.behaviorB{
+color:#f1c40f;
+font-weight:bold;
+}
+
+.behaviorC{
+color:#e74c3c;
+font-weight:bold;
+}
+
+.logout-btn{
+background:#e74c3c;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:10px;
+}
+
+/* SUBJECT PANEL */
+
+.subject-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+.subject-card{
+padding:25px;
+background:rgba(255,255,255,0.08);
+border-radius:15px;
+text-align:center;
+transition:0.3s;
+cursor:pointer;
+}
+
+.subject-card:hover{
+transform:translateY(-5px);
+border:1px solid var(--gold);
+}
+
+.small-btn{
+padding:8px 15px;
+font-size:13px;
+}
+
+.mark-input{
+width:70px;
+padding:8px;
+border-radius:8px;
+border:none;
+text-align:center;
+}
+
+/* MODAL */
+
+.modal-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+z-index:999;
+}
+
+.modal{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:95%;
+max-width:700px;
+padding:30px;
+display:none;
+z-index:1000;
+max-height:90vh;
+overflow-y:auto;
+}
+
+.subject-result-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin:20px 0;
+}
+
+.subject-box{
+padding:15px;
+background:rgba(255,255,255,0.08);
+border-radius:12px;
+text-align:center;
+}
+
+.teacher-box{
+padding:15px;
+margin-top:10px;
+background:rgba(255,255,255,0.05);
+border-left:4px solid var(--gold);
+border-radius:8px;
+}
+
+.performance-box{
+padding:15px;
+border-radius:10px;
+margin:20px 0;
+font-weight:600;
+}
+
+.good{
+background:rgba(46,204,113,0.15);
+color:#2ecc71;
+}
+
+.average{
+background:rgba(241,196,15,0.15);
+color:#f1c40f;
+}
+
+.bad{
+background:rgba(231,76,60,0.15);
+color:#e74c3c;
+}
+
+@media(max-width:700px){
+
+.school-title{
+font-size:2rem;
+}
+
+.table td,
+.table th{
+font-size:12px;
+padding:8px;
+}
+
+.mark-input{
+width:55px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<section id="welcomePage">
+
+<div class="hero glass">
+
+<img class="logo" src="bashlogo.png">
+
+<h1 class="school-title">
+BASHEWAM SCHOOL
+</h1>
+
+<p class="motto">
+Building Future Generation With Discipline
+</p>
+
+<p class="subtitle">
+Students Performance and Management Portal
+</p>
+
+<button class="btn" onclick="openLogin()">
+Continue
+</button>
+
+</div>
+
+</section>
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="container">
+
+<h1 class="section-title">
+Login Portal
+</h1>
+
+<div class="login-grid">
+
+<div class="login-card glass">
+<div class="login-icon">🎓</div>
+<h2>Student</h2>
+
+<div class="input-group">
+<input type="email" id="studentEmail" placeholder="Student Email">
+</div>
+
+<div class="input-group">
+<input type="password" id="studentPass" placeholder="Password">
+<button class="eye-btn" onclick="togglePassword('studentPass')">👁</button>
+</div>
+
+<button class="btn" onclick="login('Student')">
+Login
+</button>
+</div>
+
+<div class="login-card glass">
+<div class="login-icon">👨‍👩‍👧</div>
+<h2>Parent</h2>
+
+<div class="input-group">
+<input type="email" id="parentEmail" placeholder="Parent Email">
+</div>
+
+<div class="input-group">
+<input type="password" id="parentPass" placeholder="Password">
+<button class="eye-btn" onclick="togglePassword('parentPass')">👁</button>
+</div>
+
+<button class="btn" onclick="login('Parent')">
+Login
+</button>
+</div>
+
+<div class="login-card glass">
+<div class="login-icon">🧑‍🏫</div>
+<h2>Teacher</h2>
+
+<div class="input-group">
+<input type="email" id="teacherEmail" placeholder="Teacher Email">
+</div>
+
+<div class="input-group">
+<input type="password" id="teacherPass" placeholder="Password">
+<button class="eye-btn" onclick="togglePassword('teacherPass')">👁</button>
+</div>
+
+<button class="btn" onclick="login('Teacher')">
+Login
+</button>
+</div>
+
+<div class="login-card glass">
+<div class="login-icon">🏛️</div>
+<h2>Director</h2>
+
+<div class="input-group">
+<input type="email" id="directorEmail" placeholder="Director Email">
+</div>
+
+<div class="input-group">
+<input type="password" id="directorPass" placeholder="Password">
+<button class="eye-btn" onclick="togglePassword('directorPass')">👁</button>
+</div>
+
+<button class="btn" onclick="login('Director')">
+Login
+</button>
+</div>
+
+<div class="login-card glass">
+<div class="login-icon">💻</div>
+<h2>Administrator</h2>
+
+<div class="input-group">
+<input type="email" id="adminEmail" placeholder="Administrator Email">
+</div>
+
+<div class="input-group">
+<input type="password" id="adminPass" placeholder="Password">
+<button class="eye-btn" onclick="togglePassword('adminPass')">👁</button>
+</div>
+
+<button class="btn" onclick="login('Administrator')">
+Login
+</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboardPage" class="container">
+
+<div class="dashboard-box glass">
+
+<div class="top-bar">
+
+<div>
+<h1 id="dashboardTitle">Dashboard</h1>
+<p id="welcomeText"></p>
+</div>
+
+<div>
+<input
+type="text"
+class="search-box"
+id="searchInput"
+placeholder="Search Student"
+onkeyup="searchStudent()">
+
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+</div>
+
+</div>
+
+<div class="table-container">
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Grade</th>
+<th>Section</th>
+<th>Behavior</th>
+</tr>
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+</div>
+
+<div id="teacherPanel"></div>
+
+</div>
+
+</section>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="overlay" onclick="closeModal()"></div>
+
+<div class="modal glass" id="studentModal">
+
+<h1 id="studentName"></h1>
+
+<p id="studentInfo"></p>
+
+<div class="performance-box" id="performanceMessage"></div>
+
+<h2>Subject Results</h2>
+
+<div class="subject-result-grid" id="subjectResults"></div>
+
+<div id="specialSection"></div>
+
+<button class="btn" style="margin-top:20px;width:100%;" onclick="closeModal()">
+Close
+</button>
+
+</div>
+
+<script>
+
+let currentRole="";
+
+const teachers=[
+
+{
+name:'Mr. Abraham',
+subject:'Mathematics',
+email:'abraham@bashewam.com',
+phone:'0911223344'
+},
+
+{
+name:'Ms. Helen',
+subject:'Biology',
+email:'helen@bashewam.com',
+phone:'0911887766'
+},
+
+{
+name:'Mr. Tadesse',
+subject:'English',
+email:'tadesse@bashewam.com',
+phone:'0912345678'
+},
+
+{
+name:'Ms. Kalkidan',
+subject:'Chemistry',
+email:'kalkidan@bashewam.com',
+phone:'0944556677'
+},
+
+{
+name:'Mr. Brook',
+subject:'Physics',
+email:'brook@bashewam.com',
+phone:'0922334455'
+},
+
+{
+name:'Ms. Selam',
+subject:'Civics',
+email:'selam@bashewam.com',
+phone:'0933445566'
+}
+
+];
+
+const students = [
+
+{
+name:'Abebe Kebede',
+grade:98,
+section:'10-A',
+year:'2025',
+behavior:'A',
+subjects:{
+Mathematics:99,
+English:95,
+Physics:97,
+Chemistry:96,
+Biology:98,
+Civics:94
+}
+},
+
+{
+name:'Sara Mohammed',
+grade:96,
+section:'10-B',
+year:'2025',
+behavior:'A',
+subjects:{
+Mathematics:96,
+English:97,
+Physics:95,
+Chemistry:94,
+Biology:98,
+Civics:96
+}
+},
+
+{
+name:'Yonas Tadesse',
+grade:95,
+section:'10-C',
+year:'2025',
+behavior:'A',
+subjects:{
+Mathematics:94,
+English:95,
+Physics:96,
+Chemistry:95,
+Biology:93,
+Civics:97
+}
+},
+
+{
+name:'Meryem Ali',
+grade:94,
+section:'10-D',
+year:'2025',
+behavior:'A',
+subjects:{
+Mathematics:95,
+English:94,
+Physics:92,
+Chemistry:95,
+Biology:96,
+Civics:92
+}
+},
+
+{
+name:'Samuel Girma',
+grade:93,
+section:'10-A',
+year:'2025',
+behavior:'A',
+subjects:{
+Mathematics:92,
+English:93,
+Physics:94,
+Chemistry:91,
+Biology:95,
+Civics:93
+}
+},
+
+{
+name:'Rahel Tesfaye',
+grade:91,
+section:'10-B',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:90,
+English:92,
+Physics:91,
+Chemistry:93,
+Biology:90,
+Civics:89
+}
+},
+
+{
+name:'Henok Assefa',
+grade:90,
+section:'10-C',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:89,
+English:91,
+Physics:90,
+Chemistry:92,
+Biology:88,
+Civics:90
+}
+},
+
+{
+name:'Hana Belay',
+grade:89,
+section:'10-D',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:88,
+English:89,
+Physics:90,
+Chemistry:87,
+Biology:91,
+Civics:89
+}
+},
+
+{
+name:'Kidus Worku',
+grade:88,
+section:'10-A',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:89,
+English:87,
+Physics:88,
+Chemistry:90,
+Biology:85,
+Civics:89
+}
+},
+
+{
+name:'Betty Demissie',
+grade:87,
+section:'10-B',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:88,
+English:89,
+Physics:86,
+Chemistry:85,
+Biology:90,
+Civics:84
+}
+},
+
+{
+name:'Natnael Birhanu',
+grade:86,
+section:'10-C',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:87,
+English:85,
+Physics:88,
+Chemistry:84,
+Biology:89,
+Civics:83
+}
+},
+
+{
+name:'Hiwot Solomon',
+grade:85,
+section:'10-D',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:86,
+English:84,
+Physics:87,
+Chemistry:85,
+Biology:83,
+Civics:86
+}
+},
+
+{
+name:'Biniam Zeleke',
+grade:84,
+section:'10-A',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:85,
+English:83,
+Physics:86,
+Chemistry:84,
+Biology:82,
+Civics:85
+}
+},
+
+{
+name:'Selam Fekadu',
+grade:82,
+section:'10-B',
+year:'2025',
+behavior:'B',
+subjects:{
+Mathematics:83,
+English:81,
+Physics:84,
+Chemistry:82,
+Biology:85,
+Civics:80
+}
+},
+
+{
+name:'Addis Tsegaye',
+grade:80,
+section:'10-C',
+year:'2025',
+behavior:'C',
+subjects:{
+Mathematics:80,
+English:79,
+Physics:81,
+Chemistry:82,
+Biology:78,
+Civics:80
+}
+},
+
+{
+name:'Zenebech Ayele',
+grade:78,
+section:'10-D',
+year:'2025',
+behavior:'C',
+subjects:{
+Mathematics:77,
+English:79,
+Physics:80,
+Chemistry:76,
+Biology:78,
+Civics:79
+}
+},
+
+{
+name:'Elias Haile',
+grade:76,
+section:'10-A',
+year:'2025',
+behavior:'C',
+subjects:{
+Mathematics:75,
+English:77,
+Physics:78,
+Chemistry:76,
+Biology:74,
+Civics:77
+}
+},
+
+{
+name:'Tigist Mariam',
+grade:74,
+section:'10-B',
+year:'2025',
+behavior:'C',
+subjects:{
+Mathematics:74,
+English:73,
+Physics:75,
+Chemistry:76,
+Biology:72,
+Civics:74
+}
+},
+
+{
+name:'Dawit Tekle',
+grade:72,
+section:'10-C',
+year:'2025',
+behavior:'C',
+subjects:{
+Mathematics:71,
+English:73,
+Physics:74,
+Chemistry:70,
+Biology:72,
+Civics:71
+}
+},
+
+{
+name:'Fikirte Adugna',
+grade:70,
+section:'10-D',
+year:'2025',
+behavior:'C',
+subjects:{
+Mathematics:69,
+English:71,
+Physics:70,
+Chemistry:72,
+Biology:68,
+Civics:70
+}
+}
+
+];
+
+const assessments={};
+
+students.forEach(student=>{
+
+assessments[student.name]={
+
+Mathematics:{
+quiz:15,
+mid:25,
+assignment:10,
+final:49
+},
+
+English:{
+quiz:14,
+mid:24,
+assignment:10,
+final:47
+},
+
+Physics:{
+quiz:15,
+mid:23,
+assignment:9,
+final:48
+},
+
+Chemistry:{
+quiz:13,
+mid:22,
+assignment:10,
+final:47
+},
+
+Biology:{
+quiz:15,
+mid:24,
+assignment:10,
+final:49
+},
+
+Civics:{
+quiz:14,
+mid:23,
+assignment:10,
+final:47
+}
+
+};
+
+});
+
+function openLogin(){
+
+document.getElementById('welcomePage').style.display='none';
+
+document.getElementById('loginPage').style.display='block';
+
+}
+
+function togglePassword(id){
+
+const input=document.getElementById(id);
+
+input.type=input.type==='password'?'text':'password';
+
+}
+
+function validateEmail(email){
+
+const pattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+return pattern.test(email);
+
+}
+
+function login(role){
+
+let emailField='';
+let passField='';
+
+if(role==='Student'){
+emailField='studentEmail';
+passField='studentPass';
+}
+
+if(role==='Teacher'){
+emailField='teacherEmail';
+passField='teacherPass';
+}
+
+if(role==='Parent'){
+emailField='parentEmail';
+passField='parentPass';
+}
+
+if(role==='Director'){
+emailField='directorEmail';
+passField='directorPass';
+}
+
+if(role==='Administrator'){
+emailField='adminEmail';
+passField='adminPass';
+}
+
+const email=document.getElementById(emailField).value;
+
+const password=document.getElementById(passField).value;
+
+if(!validateEmail(email)){
+alert('Invalid Email Address');
+return;
+}
+
+if(password.length<6){
+alert('Password must contain at least 6 characters');
+return;
+}
+
+currentRole=role;
+
+document.getElementById('loginPage').style.display='none';
+
+document.getElementById('dashboardPage').style.display='block';
+
+loadDashboard();
+
+}
+
+function loadDashboard(){
+
+document.getElementById('dashboardTitle').innerText=
+currentRole+' Dashboard';
+
+if(currentRole==='Teacher'){
+
+document.querySelector('.table-container').style.display='none';
+
+document.getElementById('searchInput').style.display='none';
+
+document.getElementById('welcomeText').innerText=
+'Manage subject marks and assessments';
+
+let html=`
+
+<div class="glass"
+style="padding:30px;margin-top:20px;">
+
+<h2 style="
+text-align:center;
+margin-bottom:25px;
+color:var(--gold);
+">
+
+Select Subject
+
+</h2>
+
+<div class="subject-grid">
+
+`;
+
+teachers.forEach(teacher=>{
+
+html+=`
+
+<div class="subject-card"
+onclick="openSubjectMarklist('${teacher.subject}')">
+
+<h2>${teacher.subject}</h2>
+
+<p style="
+margin-top:10px;
+color:var(--gold);
+font-weight:600;
+">
+
+${teacher.name}
+
+</p>
+
+</div>
+
+`;
+
+});
+
+html+=`
+</div>
+</div>
+`;
+
+document.getElementById('teacherPanel').innerHTML=html;
+
+return;
+
+}
+
+document.querySelector('.table-container').style.display='block';
+
+document.getElementById('searchInput').style.display='inline-block';
+
+document.getElementById('teacherPanel').innerHTML='';
+
+let table='';
+
+students.forEach((student,index)=>{
+
+let behaviorClass='behaviorA';
+
+if(student.behavior==='B'){
+behaviorClass='behaviorB';
+}
+
+if(student.behavior==='C'){
+behaviorClass='behaviorC';
+}
+
+table+=`
+
+<tr onclick="openStudent(${index})">
+
+<td>#${index+1}</td>
+
+<td>${student.name}</td>
+
+<td>${student.grade}%</td>
+
+<td>${student.section}</td>
+
+<td class="${behaviorClass}">
+${student.behavior}
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById('studentTable').innerHTML=table;
+
+}
+
+function openSubjectMarklist(subject){
+
+let teacherName='';
+
+teachers.forEach(t=>{
+
+if(t.subject===subject){
+teacherName=t.name;
+}
+
+});
+
+let html=`
+
+<div class="glass"
+style="padding:25px;margin-top:25px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+flex-wrap:wrap;
+gap:15px;
+">
+
+<div>
+
+<h1 style="color:var(--gold);">
+${subject} Mark List
+</h1>
+
+<p>
+Teacher: ${teacherName}
+</p>
+
+</div>
+
+<button class="btn"
+onclick="loadDashboard()">
+
+← Back
+
+</button>
+
+</div>
+
+<div class="table-container">
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Rank</th>
+<th>Student Name</th>
+<th>Quiz /15</th>
+<th>Mid /25</th>
+<th>Assignment /10</th>
+<th>Final /50</th>
+<th>Total /100</th>
+<th>Grade</th>
+<th>Save</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+`;
+
+students.forEach((student,index)=>{
+
+const data=assessments[student.name][subject];
+
+const total=
+Number(data.quiz)+
+Number(data.mid)+
+Number(data.assignment)+
+Number(data.final);
+
+let grade='A';
+
+if(total<90) grade='B';
+if(total<80) grade='C';
+if(total<70) grade='D';
+if(total<60) grade='F';
+
+html+=`
+
+<tr>
+
+<td>#${index+1}</td>
+
+<td>${student.name}</td>
+
+<td>
+<input type="number" min="0" max="15"
+value="${data.quiz}"
+id="${subject}-quiz-${index}"
+class="mark-input">
+</td>
+
+<td>
+<input type="number" min="0" max="25"
+value="${data.mid}"
+id="${subject}-mid-${index}"
+class="mark-input">
+</td>
+
+<td>
+<input type="number" min="0" max="10"
+value="${data.assignment}"
+id="${subject}-assignment-${index}"
+class="mark-input">
+</td>
+
+<td>
+<input type="number" min="0" max="50"
+value="${data.final}"
+id="${subject}-final-${index}"
+class="mark-input">
+</td>
+
+<td id="${subject}-total-${index}">
+${total}
+</td>
+
+<td id="${subject}-grade-${index}">
+${grade}
+</td>
+
+<td>
+
+<button
+class="btn small-btn"
+onclick="saveMarks('${subject}',${index})">
+
+Save
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+html+=`
+</tbody>
+</table>
+</div>
+</div>
+`;
+
+document.getElementById('teacherPanel').innerHTML=html;
+
+}
+
+function saveMarks(subject,index){
+
+const student=students[index];
+
+const quiz=
+Number(document.getElementById(`${subject}-quiz-${index}`).value);
+
+const mid=
+Number(document.getElementById(`${subject}-mid-${index}`).value);
+
+const assignment=
+Number(document.getElementById(`${subject}-assignment-${index}`).value);
+
+const final=
+Number(document.getElementById(`${subject}-final-${index}`).value);
+
+const total=
+quiz+mid+assignment+final;
+
+assessments[student.name][subject]={
+quiz,
+mid,
+assignment,
+final
+};
+
+student.subjects[subject]=total;
+
+document.getElementById(`${subject}-total-${index}`).innerText=total;
+
+alert(student.name+' marks updated successfully');
+
+}
+
+function openStudent(index){
+
+const student=students[index];
+
+document.getElementById('overlay').style.display='block';
+
+document.getElementById('studentModal').style.display='block';
+
+document.getElementById('studentName').innerText=student.name;
+
+document.getElementById('studentInfo').innerHTML=`
+Year: ${student.year}<br>
+Section: ${student.section}<br>
+Rank: #${index+1}<br>
+Behavior: ${student.behavior}
+`;
+
+let subjects='';
+
+for(let sub in student.subjects){
+
+subjects+=`
+
+<div class="subject-box">
+
+<h3>${sub}</h3>
+
+<p>${student.subjects[sub]}%</p>
+
+</div>
+
+`;
+
+}
+
+document.getElementById('subjectResults').innerHTML=subjects;
+
+}
+
+function closeModal(){
+
+document.getElementById('overlay').style.display='none';
+
+document.getElementById('studentModal').style.display='none';
+
+}
+
+function searchStudent(){
+
+const input=
+document.getElementById('searchInput')
+.value
+.toLowerCase();
+
+const rows=document.querySelectorAll('#studentTable tr');
+
+rows.forEach(row=>{
+
+const text=row.innerText.toLowerCase();
+
+row.style.display=
+text.includes(input)?'':'none';
+
+});
+
+}
+
+function logout(){
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
+
